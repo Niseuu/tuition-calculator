@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tuition Fee Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #301934, #2d1457);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #eee;
+        }
+
+        .container {
+            background-color: #24103f;
+            padding: 25px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 0 20px rgba(120,80,200,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #d6b8ff;
+            margin-bottom: 5px;
+        }
+
+        .student {
+            text-align: center;
+            font-size: 14px;
+            color: #cbb6ff;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            color: #cbb6ff;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: none;
+            background-color: #3a1b66;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #7b4dff, #b48cff);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #ff9aa2;
+        }
+	
+	input[type=number]::-webkit-inner-spin-button,
+	input[type=number]::-webkit-outer-spin-button {
+    	-webkit-appearance: none;
+    	margin: 0;
+	}
+
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Tuition Fee Calculator</h2>
+    <div class="student">John Benedict Tiu - IT114</div>
+
+    <label>Tuition Fee</label>
+    <input type="number" id="tuition">
+
+    <label>    Initial Payment</label>
+    <input type="number" id="payment">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    var tuition = document.getElementById("tuition").value;
+    var payment = document.getElementById("payment").value;
+    var result = document.getElementById("result");
+
+    tuition = parseFloat(tuition);
+    payment = parseFloat(payment);
+
+    if (isNaN(tuition) || isNaN(payment)) {
+        result.innerHTML = "<span class='error'>Please enter numbers.</span>";
+    }
+    else if (tuition <= 0) {
+        result.innerHTML = "<span class='error'>Tuition must be greater than zero.</span>";
+    }
+    else if (payment < 0) {
+        result.innerHTML = "<span class='error'>Payment cannot be negative.</span>";
+    }
+    else if (payment > tuition) {
+        result.innerHTML = "<span class='error'>Payment is too large.</span>";
+    }
+    else {
+        var remaining = tuition - payment;
+        result.innerHTML = "Remaining Balance: ₱" + remaining.toFixed(2);
+    }
+}
+</script>
+</body>
+</html>
